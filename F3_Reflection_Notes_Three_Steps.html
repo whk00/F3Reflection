@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-Hant-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中三光的反射｜筆記第 9–11 頁</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d2c;color:#f5f6fa;font:clamp(17px,1.6vw,25px)/1.55 system-ui}main{max-width:1450px;margin:auto;padding:22px}h1,h2,p{margin:0 0 .5em}h1{font-size:1.45em}h2{font-size:1.25em}nav{margin:.6em 0 1em}button{font:inherit;padding:.28em .6em;margin:.15em;color:inherit;background:#25405c;border:1px solid #86a2bb;border-radius:.4em;cursor:pointer}button[aria-current=true]{background:#94efee;color:#122333}button:focus-visible{outline:3px solid gold}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:1em}section{border-radius:.65em;background:#182a3d;padding:.8em}svg{width:100%;display:block;background:#132438;border-radius:.35em}details{margin-top:.75em;color:#b9daef}.time{color:#94efee}.prompt{color:#ffe08a}@media(max-width:800px){.layout{grid-template-columns:1fr}}@media print{body{color:black;background:white;font-size:11pt}nav,button,#lesson{display:none}table{border-collapse:collapse}td,th{border:1px solid #555;padding:5px}}
+#plan[open]{background:#182a3d;padding:.7em} td,th{text-align:left;vertical-align:top;padding:.3em .5em} 
+
+#exitCompare,#exitPrint{display:none}
+body.exit-open #lesson{grid-template-columns:1fr}
+body.exit-open #diagramPanel{display:none}
+body.exit-open #exitCompare{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.exitCard{background:#132438;padding:.75em;border:1px solid #425a73;border-radius:.55em}
+.exitCard h3{margin:0 0 .3em;color:#94efee;font-size:1.05em}
+.exitCard ol{margin:.35em 0 0;padding-left:1.45em}
+.exitCard p{margin:.25em 0}.exitActions{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin-top:.6em}
+@media(max-width:700px){body.exit-open #exitCompare{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:11mm}
+ body.print-exit main{display:none}
+ body.print-exit #exitPrint{display:block}
+ #exitPrint article{break-inside:avoid;border:1px solid #666;padding:5mm;margin-bottom:6mm}
+ #exitPrint .exitPaperGrid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+ #exitPrint svg{background:white;max-height:48mm}
+ #exitPrint h2{font-size:14pt}
+ #exitPrint .exitCard{background:white;border:0;padding:0}
+ #exitPrint .exitCard h3{color:black}
+}
+</style>
+<main><h1>中三物理｜平面鏡成像</h1><nav id="nav" aria-label="課堂流程"></nav>
+<div id="lesson" class="layout"><section id="diagramPanel"><svg viewBox="0 0 600 360" id="picture" role="img" aria-label="光線圖"></svg></section><section id="words"></section></div>
+<details id="plan"><summary>投影安排</summary><table><thead><tr><th>時間</th><th>筆記及活動</th><th>學習證據</th></tr></thead><tbody id="rows"></tbody></table></details></main><div id="exitPrint"></div>
+<script>
+const items=[
+['0–4 分鐘','圖 10｜快速重溫','打開筆記第 9 頁。手指指住法線。入射角 40°，反射角係幾多？','教師畫反射線最多 1 分鐘。其餘時間讓學生翻頁、答角度及指出量角基準。','指出法線，答 40°。'],
+['4–8 分鐘','圖 11–12｜比較兩種反射','邊張圖的反射光朝同一方向？粗糙表面上，每條光線仲係咪遵守反射定律？','用圖 11–12 快速比較。本模擬統一用平行入射光；筆記圖 12 用發散光示意。','說出粗糙表面各處法線不同，但每條光線仍遵守反射定律。'],
+['8–15 分鐘','圖 13｜跟筆記第 10 頁的三步','逐步畫：先畫像 → 連像同眼 → 連物件同鏡面交點。每次按掣前，先在筆記指一指下一步。','圖中選取物件上一點 P 示範。A、B 是兩個鏡面交點，光線到達同一隻眼的不同位置。鏡後虛線是反向延長線；箭嘴加於實際光路。','能指出 Step 2 已畫了哪段實線，以及 Step 3 才加哪段。'],
+['15–20 分鐘','例 1｜用兩條反射線找像','在筆記第 11 頁用 p、q 找 A′。完成後用 r、s 找 B′。','例 1 的入射線已給出，是反向延長找像的短練習。s 垂直入射，反射光沿原路返回。','延長線相交於鏡後的 A′ 或 B′。'],
+['20–27 分鐘','例 2｜跟做 Q，獨立畫 P','先畫 P′、Q′。跟老師完成 Q 的光路，然後自己用相同步驟畫 P。','先問要由 Q 還是 Q′ 連眼。若多人答 Q，重指鏡後的像，再揭示 Step 2。先讓學生獨立畫 P，之後才切換至「核對 P」。','每人留下 Q 和 P 的光線圖。'],
+['課後遷移','原練習第 2 題｜有限長鏡面','先畫 A′、B′，再連像與眼，最後補實際入射線。用原圖的比例尺量最短鏡段。','這幅是重繪示意圖。實際長度以筆記原圖所示比例尺量度。','能指出最短鏡段是兩個所需反射點之間的部分。'],
+['41–45 分鐘','離堂題｜畫光路，再判斷','左圖畫像、找反射點 P、補實際光路。右圖把 P 標在同一高度，圈可見性及 P 在鏡段上或外。','收答案才揭示。4 分：像點等距及同高、連像與眼及虛實線、入射線及箭嘴、看不見及所需反射點低於新鏡段，各 1 分。','每人獨立完成光路圖及可見性判斷。'],
+['38–41 分鐘','課堂結論｜用三幅圖作證','每人先寫：只有情境＿＿可同時看到 A、B，因為兩個所需反射點＿＿。再比較甲和丙欠缺哪一點。','若學生只答「鏡在中間」，請他指出兩個反射點。答案：只有乙，因為兩個所需反射點都在實際鏡面上。','同一句規律能解釋三個鏡位的結果。']
+];
+const worksheetCases=[
+  {name:'甲',position:'高',start:3,answer:'只看見 A'},
+  {name:'乙',position:'中間',start:7,answer:'同時看見 A 和 B'},
+  {name:'丙',position:'低',start:11,answer:'只看見 B'}
+];
+worksheetCases.forEach(({name,position,answer})=>items.push([
+  '27–38 分鐘｜工作紙核對',
+  `情境${name}｜鏡放${position}`,
+  '先在工作紙完成這一格，再逐步核對。哪一個交點落在粗線鏡段上？',
+  `答案：${answer}。如果交點在鏡段外，只保留定位用的虛線。`,
+  '畫等距像點，找兩個交點，再畫可實際到眼的光路。'
+]));
+const $=id=>document.getElementById(id);
+const ray='#ffe08a', axis='#9eb6ce', white='#f5f6fa', teal='#94efee';
+let page=0,stage=0;
+function line(x,y,u,v,c=white,more=''){return `<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="2.7" ${more}/>`;}
+function arrow(x,y,u,v,c=ray){return line(x,y,u,v,c,'marker-end="url(#arrow)"');}
+function dashed(x,y,u,v){return line(x,y,u,v,axis,'stroke-dasharray="6 6"');}
+function txt(x,y,t,c=white){return `<text x="${x}" y="${y}" fill="${c}" font-size="18">${t}</text>`;}
+function grid(){let s='';for(let x=70;x<=530;x+=20)s+=line(x,40,x,320,'#274059');for(let y=40;y<=320;y+=20)s+=line(70,y,530,y,'#274059');return s;}
+const dot=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="4" fill="${teal}"/>`+txt(x+8,y-7,t,teal);
+function opticalPath(x,y,ex,ey,step,pointName=''){
+ const ix=600-x;
+ const my=ey+(y-ey)*(300-ex)/(ix-ex);
+ if(step<2)return '';
+ let path=dashed(300,my,ix,y)+arrow(300,my,ex,ey);
+ if(pointName)path+=dot(300,my,pointName);
+ if(step>=3)path+=arrow(x,y,300,my);
+ return path;
+}
+function mirror(){return line(300,40,300,320,teal)+txt(305,34,'平面鏡',teal);}
+function worksheetDiagram(caseData,step){
+ const scale=17;
+ const x=n=>96+n*scale, y=n=>30+n*scale;
+ const mirror=12, object=4, image=20, eye=14;
+ const points=[{name:'A',height:2},{name:'B',height:10}];
+ let diagram='';
+ for(let column=0;column<=24;column++)diagram+=line(x(column),y(0),x(column),y(18),'#314a62','style="stroke-width:1"');
+ for(let row=0;row<=18;row++)diagram+=line(x(0),y(row),x(24),y(row),'#314a62','style="stroke-width:1"');
+ diagram+=dashed(x(mirror),y(0),x(mirror),y(18));
+ diagram+=line(x(mirror),y(caseData.start),x(mirror),y(caseData.start+6),teal,'style="stroke-width:7"');
+ diagram+=txt(x(mirror)+12,y(caseData.start)+13,'實際鏡段',teal);
+ diagram+=line(x(object),y(2),x(object),y(10))+dot(x(object),y(eye),'眼');
+ points.forEach(({name,height})=>{
+   const hit=eye+(height-eye)*(mirror-object)/(image-object);
+   const onMirror=hit>=caseData.start&&hit<=caseData.start+6;
+   diagram+=dot(x(object),y(height),name);
+   if(step>=1)diagram+=dot(x(image),y(height),name+'′');
+   if(step>=2){
+     diagram+=onMirror
+       ?dashed(x(mirror),y(hit),x(image),y(height))+arrow(x(mirror),y(hit),x(object),y(eye))
+       :dashed(x(object),y(eye),x(image),y(height));
+     diagram+=dot(x(mirror),y(hit),'')+txt(x(mirror)+10,y(hit)+18,name+' 的交點',onMirror?teal:axis);
+   }
+   if(step>=3&&onMirror)diagram+=arrow(x(object),y(height),x(mirror),y(hit));
+ });
+ return diagram;
+}
+function draw(){
+ let s='<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffe08a"/></marker></defs>';
+ if(page===0){s+=line(105,265,480,265,teal)+dashed(300,75,300,290)+txt(308,85,'法線')+arrow(180,122,300,265)+txt(220,197,'40°');if(stage)s+=arrow(300,265,420,122)+txt(344,197,'40°');}
+ if(page===1){
+   s+=txt(75,45,'圖 11｜光滑表面')+txt(355,45,'圖 12｜粗糙表面')+line(45,242,275,242,teal);
+   const hits=[355,420,474];
+   const tilt=[-15,10,-8];
+   if(stage){
+     const points=hits.flatMap((x,i)=>[-22,22].map(d=>[x+d,242+d*Math.tan(tilt[i]*Math.PI/180)]));
+     s+=`<polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${teal}" stroke-width="3"/>`;
+   }else s+=line(321,242,554,242,teal);
+   [95,150,205,...hits].forEach((x,i)=>{
+     const angle=(25+(stage&&i>=3?2*tilt[i-3]:0))*Math.PI/180;
+     s+=arrow(x-52,130,x,242)+arrow(x,242,x+115*Math.sin(angle),242-115*Math.cos(angle));
+   });
+ }
+ if(page===2){
+   const x=145,y=85,ex=153,ey=275;
+   s+=mirror()+dot(x,y,'P')+line(x,y,x,150,white)+txt(100,145,'物')+dot(ex,ey,'眼');
+   if(stage>=1)s+=dot(600-x,y,'P′')+dashed(600-x,y,600-x,150)+txt(472,145,'像')+txt(345,185,'u = v；像與物等大');
+   s+=opticalPath(x,y,ex,ey-13,stage,'A')+opticalPath(x,y,ex,ey+13,stage,'B');
+ }
+ if(page===4||page===6){
+   const single=page===6,ex=130,ey=280,px=200,py=200,qx=single?210:170,qy=single?120:100;
+   const shownMirror=single&&stage>=4?line(300,40,300,140,teal,'style="stroke-width:5"')+txt(308,75,'保留的鏡段',teal):mirror();
+   s+=grid()+shownMirror+dot(ex,ey,'眼')+dot(single?qx:px,single?qy:py,single?'X':'P');
+   if(single)s+=line(287,140,313,140,teal)+txt(318,146,'T',teal);
+   if(!single)s+=arrow(px,py,qx,qy)+dot(qx,qy,'Q');
+   if(stage>=1){
+     s+=dot(600-qx,qy,single?'X′':'Q′');
+     if(!single)s+=dot(600-px,py,'P′')+dashed(600-px,py,600-qx,qy);
+   }
+   if(single&&stage>=4){
+     const ix=600-qx, my=ey+(qy-ey)*(300-ex)/(ix-ex);
+     s+=dashed(ex,ey,ix,qy)+dot(300,my,'所需反射點');
+   }else s+=opticalPath(qx,qy,ex,ey,stage);
+   if(!single&&stage>=4)s+=opticalPath(px,py,ex,ey,3);
+ }
+ if(page===3){
+   s+=grid()+mirror()+arrow(160,260,160,100)+dot(160,100,'A')+dot(160,260,'B');
+   [[100,135,'p'],[100,175,'q'],[260,220,'r'],[260,260,'s']].forEach(([y,my,l],i)=>{
+     s+=arrow(160,y,300,my)+txt(222,(y+my)/2-9,l);
+     if(stage>=1&&i<2||stage>=2){s+=arrow(300,my,160,2*my-y)+dashed(300,my,440,y);}
+   });
+   if(stage>=1)s+=dot(440,100,'A′');
+   if(stage>=2)s+=dot(440,260,'B′');
+ }
+ if(page===5){
+   s+=grid()+line(300,110,300,250,teal)+txt(312,155,'鏡')+arrow(165,165,165,70)+dot(165,70,'A')+dot(165,165,'B')+dot(165,295,'眼');
+   if(stage>=1)s+=dot(435,70,'A′')+dot(435,165,'B′');
+   if(stage>=2)s+=opticalPath(165,70,165,295,stage)+opticalPath(165,165,165,295,stage);
+   if(stage>=4)s+=line(300,182.5,300,230,teal,'style="stroke-width:7"')+txt(312,248,'最短鏡段',teal);
+ }
+ if(page===7){
+   const segments=[[70,150],[135,215],[200,280]];
+   segments.forEach(([top,bottom],i)=>{
+     const x=142+i*158;
+     s+=txt(x-13,46,['甲','乙','丙'][i]);
+     s+=dashed(x,60,x,292)+line(x,top,x,bottom,teal,'style="stroke-width:7"');
+     if(stage)s+=dot(x,144,'A')+dot(x,210,'B')+txt(x-37,320,['只見 A','見 A、B','只見 B'][i],ray);
+   });
+ }
+ if(page>=8)s+=worksheetDiagram(worksheetCases[page-8],stage);
+ $('picture').innerHTML=s;
+}
+const threeSteps=['第 1 步｜畫像','第 2 步｜連像與眼','第 3 步｜連物件與鏡面交點'];
+const labels=[['顯示反射線'],['切換至粗糙表面'],threeSteps,['解 p、q','解 r、s'],[...threeSteps,'核對 P 的光路'],[...threeSteps,'標示最短鏡段'],['收卷後顯示答案'],['核對結論'],...worksheetCases.map(()=>[...threeSteps,'核對可見端點'])];
+const hints=['畫出與物件等距、等高的像。','用尺連像與眼。鏡後畫虛線；鏡前畫實線及指向眼的箭嘴。','由物件向鏡面交點畫入射線，實線箭嘴指向鏡面。'];
+const exitDirections=[
+ '在鏡後點出 X′。',
+ '用尺連 X′ 和眼。圈出線與鏡的交點，寫 P。',
+ '補畫 X → P。鏡後用虛線；鏡前用實線和箭嘴。'
+];
+function exitDiagram(short,answer,paper=false){
+ const pale=paper?'#b6b6b6':'#3c5872';
+ const ink=paper?'#111':white;
+ const mint=paper?'#151515':teal;
+ const lens=260, xx=180, xy=110, ex=120, ey=250, ix=2*lens-xx;
+ const py=ey+(xy-ey)*(lens-ex)/(ix-ex);
+ const lineHint=paper?'#666':axis;
+ let v='';
+ for(let i=60;i<=460;i+=20)v+=line(i,40,i,280,pale,'style="stroke-width:1"');
+ for(let i=40;i<=280;i+=20)v+=line(60,i,460,i,pale,'style="stroke-width:1"');
+ v+=line(lens,40,lens,280,lineHint,'stroke-dasharray="5 7"');
+ v+=line(lens,40,lens,short?140:280,mint,'style="stroke-width:6"');
+ v+=txt(lens+14,70,short?'剩下的鏡段':'原來的長鏡',mint);
+ if(short)v+=line(lens-8,140,lens+8,140,mint)+txt(lens+13,145,'T',mint)+txt(278,258,'這段已移走',ink);
+ v+=`<circle cx="${xx}" cy="${xy}" r="4" fill="${ink}"/><circle cx="${ex}" cy="${ey}" r="4" fill="${ink}"/>`;
+ v+=txt(xx-19,xy-9,'X',ink)+txt(ex-33,ey+4,'眼',ink);
+ if(!short&&answer){
+   v+=`<defs><marker id="exitRay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffe08a"/></marker></defs>`;
+   v+=dot(ix,xy,'X′')+dot(lens,py,'P');
+   v+=dashed(lens,py,ix,xy);
+   v+=line(xx,xy,lens,py,ray,'marker-end="url(#exitRay)"')+line(lens,py,ex,ey,ray,'marker-end="url(#exitRay)"');
+ }
+ if(short&&answer)v+=dot(lens,py,'P')+txt(lens+16,py+19,'P 已不在鏡面上',ray);
+ return `<svg viewBox="36 22 445 272" role="img" aria-label="${short?'縮短後的鏡，只有 T 以上保留':'原來的長鏡，有物點 X 和眼睛'}">${v}</svg>`;
+}
+function exitCards(answer,paper=false){
+ return `<section class="exitCard"><h3>A　用左圖畫光路</h3>${exitDiagram(false,answer,paper)}<ol>${exitDirections.map(text=>`<li>${text}</li>`).join('')}</ol></section>
+ <section class="exitCard"><h3>B　用右圖作判斷</h3>${exitDiagram(true,answer,paper)}<p>照左圖，把 P 標在右圖的同一高度。</p><p><strong>圈一個：</strong> 能看見 X　／　看不見 X</p><p>因為 P 在右圖的鏡段<strong>上 ／ 外</strong>。（圈一個）</p></section>`;
+}
+function printExit(){
+ document.body.classList.add('print-exit');
+ window.print();
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-exit'));
+function renderExit(){
+ const answer=stage>0;
+ $('words').innerHTML=`<p class="time">41–45 分鐘｜自己完成</p><h2>鏡剪短後，眼還能看見 X 嗎？</h2>
+ <div id="exitCompare">${exitCards(answer)}</div>
+ ${answer?'<p class="prompt"><strong>答案：看不見 X。</strong> 左圖所需的反射點 P 在 T 以下。右圖已移走該段鏡，P 落在實際鏡段外。</p>':''}
+ <div class="exitActions"><button id="next">${answer?'返回學生題目':'收卷後顯示答案'}</button><button id="printExit">列印離堂小紙（A4 每頁兩份）</button></div>
+ <details><summary>教師提示與評分</summary><p>4 分：X′ 位置（1）、連像與眼及正確交點和虛實線（1）、補入射線及實際光路箭嘴（1）、圈「看不見 X」與「外」（1）。</p></details>`;
+ $('next').onclick=()=>{stage=answer?0:1;render(true);};
+ $('printExit').onclick=printExit;
+}
+function render(focus=false){
+ document.body.classList.toggle('exit-open',page===6);
+ $('nav').innerHTML=[0,1,2,3,4,8,9,10,7,6,5].map(i=>[i,items[i][1]]).map(([i,title])=>`<button data-page="${i}" aria-current="${i===page}">${title.split('｜')[0]}</button>`).join('');
+ const [time,title,question,note]=items[page];
+ const tracked=[2,4,5,6].includes(page)||page>=8;
+ const conclusion=page===7&&stage?`<p class="prompt"><strong>只有乙可以同時看見 A 和 B。</strong> 兩個所需反射點都在實際鏡面上。</p>`:'';
+ const caseNote=page>=8&&stage>=4?`<p class="prompt"><strong>${worksheetCases[page-8].answer}</strong>。只計落在實際鏡段上的交點。</p>`:'';
+ const currentHint=page>=8&&stage===2?'用尺連像與眼。交點若在實際鏡段上，鏡至眼畫實線加箭嘴；若在鏡段外，整條只作虛線定位。':hints[stage-1];
+ const progress=tracked&&stage>0&&stage<=3?`<p><strong>${threeSteps[stage-1]}</strong><br>${currentHint}</p>`:'';
+
+ $('words').innerHTML=`<p class="time">${time}</p><h2>${title}</h2><p class="prompt">${question}</p>${progress}${caseNote}${conclusion}<button id="next">${labels[page][stage]??'重設圖像'}</button><details><summary>教師提示與答案</summary><p>${note}</p></details>`;
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page=Number(b.dataset.page);stage=0;render();document.querySelector('[aria-current=true]').focus();});
+ $('next').onclick=()=>{stage=(stage+1)%(labels[page].length+1);render(true);};
+ if(page===6)renderExit();
+ if(focus)$('next').focus();
+ draw();
+}
+const timings=[...items.slice(0,5),['27–38 分鐘','三情境工作紙｜鏡放高、中、低','個人畫像與光路，再用兩個反射點寫結論。','開啟情境甲、乙、丙頁，逐步與工作紙核對。','每人完成三圖，並寫出有證據的結論。'],items[7],items[6],items[5]];
+$('rows').innerHTML=timings.map(([time,title,q,n,e])=>`<tr><td>${time}</td><td><strong>${title}</strong><br>${q}<br>${n}</td><td>${e}</td></tr>`).join('');
+$('exitPrint').innerHTML=Array.from({length:2},()=>`<article><h2>中三物理｜離堂小紙</h2><p>姓名 _____________________　班別 ________</p><div class="exitPaperGrid">${exitCards(false,true)}</div></article>`).join('');
+render();
+</script></html>
